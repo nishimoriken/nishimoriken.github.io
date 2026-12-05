@@ -1,48 +1,128 @@
-<html lang="ja"><head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>nishimori web</title>
-    <meta name="keywords" content="西森健,Nishimori Ken,西森ウェブ,nishimoriweb">
-    <meta name="description" content="西森健のなんやかんや">
-    <meta http-equiv="Content-Script-Type" content="text/javascript">
-    <link rel="shortcut icon" href="../images/fabicon.PNG">
-    <style type="text/css">
-    <!--
-    /* body	{ background: url("./images/bg.jpg") #0169a2; text-align: center; color: #fff; font-family: 'ＭＳ P ゴシック',Osaka,sans-serif; } */
-    html  { height: 100%; }
-    body {
-        background: url("./images/bg.jpg") #0169a2;
-        color: #fff;
-        font-family: 'ＭＳ P ゴシック', Osaka, sans-serif;
-        margin: 0;
-        min-height: 100%;
-    }
-    .container {
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        flex-direction: column;
-    }
-    a:hover.entrance	{ position: relative; left: 1px; top: 1px; }
-    a { text-decoration: none; color: #fff; }
-    h1	{ margin: 0px; padding: 0px; font-size: 3rem; color: #fff; }
-    ul	{ margin: 50px 0px 50px; padding: 0px; }
-    li	{ display: inline; margin: 0px; padding: 0px; list-style-type: none; }
-    li.en	{ margin-right: 2rem; }
-    a.entrance {font-size: 1.5rem; }
-    div#footer	{ font-size: 17px; }
-    -->
-    </style>
-    </head>
-    <body>
-        <div class="container">
-            <h1><a href="./index.html">西森ウェブ</a></h1>
-            <ul>
-                <li class="en"><a href="./index.html" class="entrance">English</a></li>
-                <li class="ja"><a href="./picture.html" class="entrance">日本語</a></li>
-            </ul>
-            <div id="footer">Copyright©1978-2025&nbsp;Ken&nbsp;Nishimori&nbsp;All&nbsp;Rights&nbsp;Reserved.</div>
-        </div>
-    </body>
-    <deepl-input-controller translate="no"></deepl-input-controller><div id="extension-dpfof"></div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEN NISHIMORI</title>
+    <meta name="description" content="KEN NISHIMORI — 好きな音楽、読んだ本、観た映画、日々の日記、撮影した写真のアーカイブ。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/retro.css?v=3">
+</head>
+<body data-page="home">
+    <div id="site-header-mount"></div>
+
+    <main>
+        <!-- 4:3 VHSモニター＆自己紹介ウィンドウ -->
+        <section class="hero">
+            <div class="wrapper">
+                <div class="vhs-hero-grid" id="hero-mount"></div>
+            </div>
+        </section>
+
+        <!-- すべてをまとめて表示（VHSインデックス） -->
+        <section class="section-block" id="all-archive">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[00]</span>
+                        <h2 class="section-title-en vhs-chromatic">TAPE INDEX</h2>
+                        <span class="section-title-ja">すべての記録をまとめて</span>
+                    </div>
+                </div>
+                <div class="filter-bar" id="home-filter-bar" aria-label="カテゴリ絞り込み">
+                    <button type="button" class="filter-btn is-active" data-filter="all">ALL</button>
+                    <button type="button" class="filter-btn" data-filter="music">MUSIC</button>
+                    <button type="button" class="filter-btn" data-filter="books">BOOKS</button>
+                    <button type="button" class="filter-btn" data-filter="movies">MOVIES</button>
+                    <button type="button" class="filter-btn" data-filter="diary">DIARY</button>
+                    <button type="button" class="filter-btn" data-filter="photos">PHOTOS</button>
+                </div>
+                <div class="program-list" id="home-archive-grid"></div>
+            </div>
+        </section>
+
+        <!-- [01] Music -->
+        <section class="section-block">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[01]</span>
+                        <h2 class="section-title-en vhs-chromatic">CASSETTE / MUSIC</h2>
+                        <span class="section-title-ja">好きな音楽</span>
+                    </div>
+                    <a href="./music.html" class="section-more">ALL TRACKS &rarr;</a>
+                </div>
+                <div class="music-list" id="home-music-mount"></div>
+            </div>
+        </section>
+
+        <!-- [02] Books -->
+        <section class="section-block">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[02]</span>
+                        <h2 class="section-title-en vhs-chromatic">BOOKS</h2>
+                        <span class="section-title-ja">読んだ本とメモ</span>
+                    </div>
+                    <a href="./books.html" class="section-more">ALL BOOKS &rarr;</a>
+                </div>
+                <div class="books-grid" id="home-books-mount"></div>
+            </div>
+        </section>
+
+        <!-- [03] Movies -->
+        <section class="section-block">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[03]</span>
+                        <h2 class="section-title-en vhs-chromatic">MOVIES</h2>
+                        <span class="section-title-ja">観た映画とメモ</span>
+                    </div>
+                    <a href="./movies.html" class="section-more">ALL MOVIES &rarr;</a>
+                </div>
+                <div class="movies-grid" id="home-movies-mount"></div>
+            </div>
+        </section>
+
+        <!-- [04] Diary -->
+        <section class="section-block">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[04]</span>
+                        <h2 class="section-title-en vhs-chromatic">DIARY LOG</h2>
+                        <span class="section-title-ja">日々の日記</span>
+                    </div>
+                    <a href="./diary.html" class="section-more">ALL LOGS &rarr;</a>
+                </div>
+                <div class="diary-list" id="home-diary-mount"></div>
+            </div>
+        </section>
+
+        <!-- [05] Photos -->
+        <section class="section-block">
+            <div class="wrapper">
+                <div class="section-head">
+                    <div class="section-title-group">
+                        <span class="section-num">[05]</span>
+                        <h2 class="section-title-en vhs-chromatic">STILL PHOTOS</h2>
+                        <span class="section-title-ja">撮影した写真</span>
+                    </div>
+                    <a href="./photos.html" class="section-more">PHOTOS ONLY &rarr;</a>
+                </div>
+                <div class="photo-grid" id="home-photos-mount"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+    <div id="modals-mount"></div>
+
+    <script src="./js/data.js?v=4"></script>
+    <script src="./js/app.js?v=4"></script>
+</body>
+</html>

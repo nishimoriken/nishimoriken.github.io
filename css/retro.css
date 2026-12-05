@@ -1,0 +1,1344 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   KEN NISHIMORI — Pale VHS / 90s American Indie Film × Pixel Edition
+   淡い白を基調とした、画素の荒い昔のアメリカ映画・VHS・ドット文字スタイル
+   ========================================================================== */
+
+:root {
+    --bg-pale: #f2f0e8;
+    --bg-screen: #f9f8f2;
+    --bg-panel: #eae6db;
+    --bg-shade: #ded9cb;
+
+    --ink: #262522;
+    --ink-soft: #54514a;
+    --ink-muted: #827e74;
+
+    /* 80s-90s アメリカ映画・VHSラベルの褪せた差し色 */
+    --vhs-red: #b54537;
+    --vhs-blue: #46657d;
+    --vhs-amber: #b37a32;
+    --vhs-green: #4c6e58;
+    --vhs-plum: #7a4b6a;
+
+    --border: #262522;
+    --border-soft: rgba(38, 37, 34, 0.28);
+    --pixel-shadow: 4px 4px 0 rgba(38, 37, 34, 0.16);
+    --pixel-shadow-hover: 6px 6px 0 rgba(38, 37, 34, 0.24);
+
+    --font-dot-ja: "DotGothic16", "Hiragino Kaku Gothic ProN", monospace;
+    --font-vhs: "VT323", monospace;
+    --font-pixel: "Silkscreen", monospace;
+
+    --max-width: 960px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--bg-pale);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-pale);
+    background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 255, 250, 0.9) 0%, transparent 65%),
+        radial-gradient(circle at 50% 100%, rgba(212, 206, 192, 0.45) 0%, transparent 60%);
+    color: var(--ink);
+    font-family: var(--font-dot-ja);
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* うっすらしたCRT走査線（背景のみに適用し、写真の上には乗せない） */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(38, 37, 34, 0.032) 0px,
+        rgba(38, 37, 34, 0.032) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* 粗めのフィルム粒子・VHSノイズ（背景のみ） */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.065;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site-header,
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* RGBのわずかな色収差（VHSのにじみ） */
+.vhs-chromatic {
+    text-shadow:
+        -1.5px 0 rgba(181, 69, 55, 0.42),
+        1.5px 0 rgba(70, 101, 125, 0.42);
+}
+
+/* ==========================================================================
+   VHS OSD Top Bar & Header
+   ========================================================================== */
+
+.site-header {
+    padding-top: 16px;
+}
+
+.vhs-osd-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 6px 12px;
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    font-family: var(--font-vhs);
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+}
+
+.osd-play {
+    color: var(--vhs-green);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.osd-rec-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--vhs-red);
+    animation: vhs-blink 1.4s steps(2, start) infinite;
+}
+
+@keyframes vhs-blink {
+    to { opacity: 0.15; }
+}
+
+.masthead-center {
+    text-align: center;
+    padding: 28px 0 22px;
+}
+
+.site-brand {
+    display: inline-block;
+}
+
+.site-brand-title {
+    display: block;
+    font-family: var(--font-vhs);
+    font-size: clamp(2.8rem, 7vw, 4.8rem);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 0.95;
+    color: var(--ink);
+    text-transform: uppercase;
+    padding-left: 0.14em;
+}
+
+.site-brand-sub {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+}
+
+/* ピクセルボタン・ナビゲーション */
+.nav-band {
+    border-top: 2px dashed var(--border-soft);
+    border-bottom: 2px dashed var(--border-soft);
+    padding: 12px 0;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 2px solid var(--border);
+    background: var(--bg-screen);
+    box-shadow: 3px 3px 0 rgba(38, 37, 34, 0.15);
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    transition: transform 0.12s steps(2), background-color 0.12s steps(2), color 0.12s steps(2);
+}
+
+.nav-link .nav-ja {
+    font-family: var(--font-dot-ja);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+}
+
+.nav-link:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(38, 37, 34, 0.22);
+    background: var(--bg-panel);
+}
+
+.nav-link.is-active {
+    background: var(--ink);
+    color: var(--bg-screen);
+    box-shadow: 2px 2px 0 var(--vhs-red);
+}
+
+.nav-link.is-active .nav-ja {
+    color: var(--bg-shade);
+}
+
+.nav-toggle {
+    display: none;
+    margin: 0 auto;
+    padding: 6px 14px;
+    border: 2px solid var(--border);
+    background: var(--bg-screen);
+    font-family: var(--font-pixel);
+    font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   Main & 4:3 VHS Monitor Hero
+   ========================================================================== */
+
+main {
+    flex: 1;
+    padding-bottom: 84px;
+}
+
+.hero {
+    padding: 36px 0 46px;
+}
+
+.vhs-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* 4:3 昔のテレビ画面 / VHSモニター */
+.vhs-monitor {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.vhs-screen {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #d8d4c8;
+    cursor: zoom-in;
+}
+
+/* すべての写真をフィルターなし・オリジナル画質そのまま表示 */
+.lofi-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vhs-overlay-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-vhs);
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    color: rgba(252, 250, 242, 0.92);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.78), -1px 0 rgba(181, 69, 55, 0.65);
+    pointer-events: none;
+}
+
+.vhs-overlay-bottom {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.vhs-subtitle {
+    font-family: var(--font-dot-ja);
+    font-size: 0.88rem;
+    color: #fffdf5;
+    background: rgba(24, 22, 20, 0.52);
+    padding: 3px 10px;
+    letter-spacing: 0.08em;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.vhs-timestamp {
+    align-self: flex-end;
+    font-family: var(--font-vhs);
+    font-size: 1.15rem;
+    color: #f6cf7a;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+    letter-spacing: 0.08em;
+}
+
+.vhs-monitor-foot {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-vhs);
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+}
+
+/* 自己紹介 ウィンドウ風ボックス */
+.retro-window {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.retro-window-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 2px solid var(--border);
+    background: var(--bg-panel);
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.window-dots {
+    display: inline-flex;
+    gap: 5px;
+}
+
+.window-dots span {
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-screen);
+}
+
+.retro-window-body {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.profile-name {
+    margin: 0 0 2px;
+    font-family: var(--font-vhs);
+    font-size: 2.15rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+}
+
+.profile-name-ja {
+    margin: 0 0 14px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+}
+
+.profile-heading {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    padding-left: 10px;
+    border-left: 3px solid var(--vhs-red);
+}
+
+.profile-bio {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+}
+
+.pixel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.pixel-tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-pale);
+    color: var(--ink-soft);
+}
+
+.profile-links {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-family: var(--font-vhs);
+    font-size: 1.18rem;
+    letter-spacing: 0.06em;
+}
+
+.profile-links a {
+    color: var(--vhs-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.profile-links a:hover {
+    color: var(--vhs-red);
+}
+
+/* ==========================================================================
+   Page Header (カテゴリ専用ページ)
+   ========================================================================== */
+
+.page-header {
+    padding: 36px 0 24px;
+    margin-bottom: 30px;
+}
+
+.page-header-box {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    padding: 24px 26px;
+}
+
+.page-header-kicker {
+    margin: 0 0 6px;
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--vhs-red);
+}
+
+.page-header-en {
+    margin: 0 0 4px;
+    font-family: var(--font-vhs);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.page-header-ja {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+}
+
+.page-header-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    max-width: 640px;
+}
+
+/* ==========================================================================
+   Section Headings & Filter Buttons
+   ========================================================================== */
+
+.section-block {
+    padding: 34px 0 14px;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 rgba(38, 37, 34, 0.14);
+}
+
+.section-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-num {
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    color: var(--vhs-red);
+}
+
+.section-title-en {
+    margin: 0;
+    font-family: var(--font-vhs);
+    font-size: 1.95rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.section-title-ja {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.section-more {
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-screen);
+}
+
+.section-more:hover {
+    background: var(--ink);
+    color: var(--bg-screen);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    padding: 5px 11px;
+    border: 2px solid var(--border);
+    background: var(--bg-screen);
+    color: var(--ink-soft);
+}
+
+.filter-btn:hover {
+    background: var(--bg-panel);
+    color: var(--ink);
+}
+
+.filter-btn.is-active {
+    background: var(--ink);
+    color: var(--bg-screen);
+    box-shadow: 2px 2px 0 var(--vhs-red);
+}
+
+/* ==========================================================================
+   VHS Tape Index / Archive List (まとめ表示)
+   ========================================================================== */
+
+.program-list {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+}
+
+.program-row {
+    display: grid;
+    grid-template-columns: 44px 102px 84px 1fr auto;
+    gap: 10px 14px;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1.5px dashed var(--border-soft);
+}
+
+.program-row:last-child {
+    border-bottom: none;
+}
+
+.program-row:hover {
+    background: var(--bg-panel);
+}
+
+.program-no {
+    font-family: var(--font-vhs);
+    font-size: 1.35rem;
+    color: var(--ink-muted);
+}
+
+.program-date {
+    font-family: var(--font-vhs);
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+}
+
+.stamp-badge {
+    display: inline-block;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    padding: 3px 6px;
+    border: 1.5px solid var(--border);
+    text-align: center;
+    background: var(--bg-pale);
+}
+
+.stamp-badge[data-cat="music"]  { color: var(--vhs-blue); border-color: var(--vhs-blue); }
+.stamp-badge[data-cat="books"]  { color: var(--vhs-amber); border-color: var(--vhs-amber); }
+.stamp-badge[data-cat="movies"] { color: var(--vhs-plum); border-color: var(--vhs-plum); }
+.stamp-badge[data-cat="diary"]  { color: var(--vhs-green); border-color: var(--vhs-green); }
+.stamp-badge[data-cat="photos"] { color: var(--vhs-red); border-color: var(--vhs-red); }
+
+.program-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.program-thumb {
+    width: 56px;
+    height: 42px;
+    object-fit: cover;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    cursor: zoom-in;
+}
+
+.program-title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.program-sub {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.program-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.pixel-btn {
+    font-family: var(--font-pixel);
+    font-size: 0.64rem;
+    padding: 4px 9px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-pale);
+    color: var(--ink);
+}
+
+.pixel-btn:hover {
+    background: var(--ink);
+    color: var(--bg-screen);
+}
+
+/* ==========================================================================
+   Music — Cassette Tape Deck Player (カセットテープ風)
+   ========================================================================== */
+
+.music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.track-card {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 152px 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.track-card.is-playing {
+    box-shadow: 4px 4px 0 var(--vhs-red);
+}
+
+/* ミニマルなカセットテープUI */
+.cassette-box {
+    border: 2px solid var(--border);
+    background: var(--bg-panel);
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.12s steps(2);
+}
+
+.cassette-box:hover {
+    transform: translate(-1px, -1px);
+    background: var(--bg-shade);
+}
+
+.cassette-label {
+    background: var(--bg-screen);
+    border: 1.5px solid var(--border);
+    padding: 3px 6px;
+    font-family: var(--font-pixel);
+    font-size: 0.56rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--vhs-red);
+}
+
+.cassette-window {
+    background: #2f2c28;
+    border: 1.5px solid var(--border);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+}
+
+.cassette-reel {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px dashed var(--bg-screen);
+    background: #47433e;
+}
+
+.track-card.is-playing .cassette-reel {
+    animation: reel-spin 2.4s linear infinite;
+}
+
+@keyframes reel-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.cassette-play-text {
+    text-align: center;
+    font-family: var(--font-vhs);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+}
+
+.track-card.is-playing .cassette-play-text {
+    color: var(--vhs-red);
+}
+
+.track-body {
+    min-width: 0;
+}
+
+.track-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-bottom: 6px;
+}
+
+.track-title {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 400;
+}
+
+.track-meta {
+    font-family: var(--font-vhs);
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+}
+
+.track-note {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-track {
+    flex: 1;
+    height: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-pale);
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(
+        to right,
+        var(--vhs-red) 0px,
+        var(--vhs-red) 6px,
+        transparent 6px,
+        transparent 8px
+    );
+    transition: width 0.12s linear;
+}
+
+.time-label {
+    font-family: var(--font-vhs);
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    min-width: 84px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Books — Library Card / Paperback Catalogue
+   ========================================================================== */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    padding: 18px;
+    display: flex;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.book-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--pixel-shadow-hover);
+}
+
+.book-cover {
+    width: 66px;
+    min-width: 66px;
+    height: 102px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: inset 5px 0 0 rgba(38, 37, 34, 0.15);
+}
+
+.book-cover-label {
+    writing-mode: vertical-rl;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    max-height: 86px;
+    overflow: hidden;
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.book-date {
+    font-family: var(--font-vhs);
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.book-title {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.book-author {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+.book-quote {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    padding-left: 8px;
+    border-left: 2px solid var(--vhs-amber);
+}
+
+.card-footer-row {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Movies — Vintage Cinema Ticket / VHS Rental Card
+   ========================================================================== */
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.movie-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--pixel-shadow-hover);
+}
+
+.movie-ticket-stub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 2px dashed var(--border);
+    font-family: var(--font-vhs);
+    font-size: 1.08rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+}
+
+.movie-ticket-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.movie-title {
+    margin: 0 0 4px;
+    font-size: 1.02rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.movie-meta {
+    margin: 0 0 10px;
+    font-family: var(--font-vhs);
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+}
+
+.movie-quote {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    padding-left: 8px;
+    border-left: 2px solid var(--vhs-plum);
+}
+
+/* ==========================================================================
+   Diary — Lo-Fi Text Log / Notebook
+   ========================================================================== */
+
+.diary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.diary-entry {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    overflow: hidden;
+}
+
+.diary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 6px 14px;
+    background: var(--bg-panel);
+    border-bottom: 2px solid var(--border);
+    font-family: var(--font-vhs);
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+}
+
+.diary-content {
+    padding: 18px 20px;
+}
+
+.diary-title {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.diary-body {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.95;
+    white-space: pre-line;
+}
+
+.diary-body.is-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.diary-actions {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   Photos — Lo-Fi 4:3 VHS Stills Gallery
+   ========================================================================== */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 22px;
+}
+
+.photo-frame {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: var(--pixel-shadow);
+    padding: 10px 10px 14px;
+    cursor: zoom-in;
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.photo-frame:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--pixel-shadow-hover);
+}
+
+.photo-film-strip {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-vhs);
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+}
+
+.photo-frame-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1.5px solid var(--border);
+    background: #d8d4c8;
+}
+
+.photo-stamp-date {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    z-index: 2;
+    font-family: var(--font-vhs);
+    font-size: 1.05rem;
+    color: #f6cf7a;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+}
+
+.photo-caption-block {
+    margin-top: 10px;
+}
+
+.photo-title {
+    margin: 0 0 2px;
+    font-size: 0.94rem;
+    font-weight: 400;
+}
+
+.photo-sub {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Modals & Lightbox
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(24, 22, 20, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s steps(3);
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-panel {
+    background: var(--bg-screen);
+    border: 2px solid var(--border);
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+    max-width: 680px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: var(--bg-panel);
+    border-bottom: 2px solid var(--border);
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+}
+
+.modal-close {
+    font-family: var(--font-pixel);
+    font-size: 0.66rem;
+    padding: 3px 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-screen);
+}
+
+.modal-close:hover {
+    background: var(--vhs-red);
+    color: #fff;
+}
+
+.modal-body {
+    padding: 24px 26px;
+}
+
+.lightbox-panel {
+    max-width: 880px;
+}
+
+.lightbox-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1c1b19;
+    max-height: 62vh;
+    overflow: hidden;
+    padding: 12px;
+    border: 2px solid var(--border);
+}
+
+.lightbox-img-wrap img {
+    max-height: 58vh;
+    width: auto;
+    object-fit: contain;
+}
+
+.lightbox-footer {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lightbox-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    border-top: 2px dashed var(--border-soft);
+    padding: 28px 0 42px;
+    text-align: center;
+}
+
+.footer-end {
+    font-family: var(--font-vhs);
+    font-size: 1.55rem;
+    letter-spacing: 0.14em;
+    margin: 0 0 6px;
+}
+
+.footer-copy {
+    font-family: var(--font-pixel);
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+    margin: 0;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 820px) {
+    .vhs-hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .program-row {
+        grid-template-columns: 38px 94px 1fr;
+    }
+
+    .program-main,
+    .program-actions {
+        grid-column: 1 / -1;
+    }
+
+    .program-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 640px) {
+    .wrapper {
+        padding: 0 14px;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .site-nav {
+        display: none;
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+    .site-nav.is-open {
+        display: flex;
+    }
+
+    .track-card {
+        grid-template-columns: 1fr;
+    }
+}
